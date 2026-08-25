@@ -1,42 +1,40 @@
 @echo off
-chcp 65001 >nul
 echo ========================================
-echo   C盘清理工具 - PyInstaller 打包
+echo   CleanC - PyInstaller Build
 echo ========================================
 echo.
 
-:: 检查 Python
 python --version >nul 2>&1
-if %errorlevel% neq 0 (
-    echo [错误] 未找到 Python，请先安装 Python 3.8+
+if errorlevel 1 (
+    echo [ERROR] Python not found
+    echo Please install Python 3.8 or later
     pause
     exit /b 1
 )
 
-:: 检查 PyInstaller
 python -c "import PyInstaller" >nul 2>&1
-if %errorlevel% neq 0 (
-    echo [安装] 正在安装 PyInstaller...
+if errorlevel 1 (
+    echo [INFO] Installing PyInstaller...
     pip install pyinstaller
-    if %errorlevel% neq 0 (
-        echo [错误] PyInstaller 安装失败
+    if errorlevel 1 (
+        echo [ERROR] Failed to install PyInstaller
         pause
         exit /b 1
     )
 )
 
-echo [打包] 正在构建 CleanC.exe...
+echo [BUILD] Building CleanC.exe...
 pyinstaller --onefile --windowed --name "CleanC" --clean main.py
 
-if %errorlevel% equ 0 (
+if errorlevel 1 (
     echo.
-    echo ========================================
-    echo   打包成功！
-    echo   输出: dist\CleanC.exe
-    echo ========================================
+    echo [ERROR] Build failed, check errors above
 ) else (
     echo.
-    echo [错误] 打包失败，请检查上方错误信息
+    echo ========================================
+    echo   Build success!
+    echo   Output: dist\CleanC.exe
+    echo ========================================
 )
 
 pause
