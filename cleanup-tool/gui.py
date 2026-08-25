@@ -1,6 +1,5 @@
 """C盘清理工具 - Tkinter 图形界面（现代风格）"""
 
-import os
 import ctypes
 import threading
 import tkinter as tk
@@ -462,10 +461,7 @@ class CleanupApp:
 
     def _setup_tags(self):
         """配置行样式"""
-        style = ttk.Style()
-
         # 分组标题
-        style.configure("grp.Treeview", font=FONT_HEADING)
         self.tree.tag_configure("grp_安全清理", font=FONT_HEADING,
                                 background=COLORS["safe_bg"], foreground=COLORS["safe_text"])
         self.tree.tag_configure("grp_注意清理", font=FONT_HEADING,

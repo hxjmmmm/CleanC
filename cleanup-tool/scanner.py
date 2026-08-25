@@ -6,7 +6,7 @@ import glob
 import ctypes
 from targets import (
     KNOWN_TARGETS, HEURISTIC_RULES, HEURISTIC_EXCLUDE,
-    ScanTarget, ScanResult, SAFE_TARGETS, CAUTION_TARGETS, DANGER_TARGETS,
+    ScanTarget, ScanResult,
 )
 
 
