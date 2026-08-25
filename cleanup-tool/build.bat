@@ -23,8 +23,18 @@ if errorlevel 1 (
     )
 )
 
+echo [INFO] Generating icon...
+python generate_icon.py
+if errorlevel 1 (
+    echo [WARN] Icon generation failed, building without icon
+    set ICON_FLAG=
+) else (
+    echo [INFO] Icon generated: app.ico
+    set ICON_FLAG=--icon=app.ico
+)
+
 echo [BUILD] Building CleanC.exe...
-pyinstaller --onefile --windowed --name "CleanC" --clean main.py
+pyinstaller --onefile --windowed --name "CleanC" --clean %ICON_FLAG% main.py
 
 if errorlevel 1 (
     echo.
